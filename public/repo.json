@@ -200,6 +200,17 @@
       "section": "System",
       "sha256": "584f2f2ebb3bb0f5f47857c58c8f98435c47dfd1c3204fdd818a1c52367a6bb1",
       "version": "1.0.0"
+    },
+    {
+      "author": "Greg",
+      "description": "Logs folder layers during open and close. Changes nothing.",
+      "file": "packages/com.greg.folderprobe-1.0.0.json",
+      "icon": "icons/dock-frosted-blur.png",
+      "id": "com.greg.folderprobe",
+      "name": "Folder Probe",
+      "section": "System",
+      "sha256": "0ca01aef76fa97ade3fd8cdfed1d379ad534a4623bb68a73bd2ba41a950b7e2c",
+      "version": "1.0.0"
     }
   ]
 }
