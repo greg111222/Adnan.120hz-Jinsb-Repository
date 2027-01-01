@@ -189,6 +189,17 @@
       "section": "System",
       "sha256": "978706102c8aa5a4ccf794ed79741b7a8c8b5a8b120c3e0812d44c508bbf994b",
       "version": "1.1.1"
+    },
+    {
+      "author": "Greg",
+      "description": "Logs the view layers of CC, Dock, search pill and notifications.",
+      "file": "packages/com.greg.surfaceprobe-1.0.0.json",
+      "icon": "icons/dock-frosted-blur.png",
+      "id": "com.greg.surfaceprobe",
+      "name": "Surface Probe",
+      "section": "System",
+      "sha256": "584f2f2ebb3bb0f5f47857c58c8f98435c47dfd1c3204fdd818a1c52367a6bb1",
+      "version": "1.0.0"
     }
   ]
 }
