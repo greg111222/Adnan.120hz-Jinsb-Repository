@@ -182,13 +182,13 @@
     {
       "author": "Greg",
       "description": "Hook-driven blur for Control Center, Dock and App Library.",
-      "file": "packages/com.greg.blurmaster-1.7.0.json",
+      "file": "packages/com.greg.blurmaster-1.8.0.json",
       "icon": "icons/ios18-control-center.png",
       "id": "com.greg.blurmaster",
       "name": "CC, Dock, Library and Notification Blur",
       "section": "System",
-      "sha256": "cd435c062cbedcc2f2009e20ee53792bbf81cab2018ca559c9fd2c0809660661",
-      "version": "1.7.0"
+      "sha256": "16e4f975f031128b1f7a10593c8735dc48622d002daf89eae88ddfbe4de079ea",
+      "version": "1.8.0"
     },
     {
       "author": "Greg",
