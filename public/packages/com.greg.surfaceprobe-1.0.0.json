@@ -1,0 +1,10 @@
+{
+ "id": "com.greg.surfaceprobe",
+ "name": "Surface Probe",
+ "author": "Greg",
+ "version": "1.0.0",
+ "section": "System",
+ "description": "Logs the view layers of CC, Dock, search pill and notifications.",
+ "prefs": [],
+ "script": "// Surface Probe 1.0.0 - log only, changes nothing. Disable after use.\nvar done = {}, total = 0;\nvar ROOTS = { CCUIContentModuleContentContainerView: 14, SBDockView: 1, SBHSearchPillView: 1, NCPlatterView: 3 };\nfunction get(v, f){ try { return String(f(v)); } catch(e) { return \"?\"; } }\nfunction line(v){\n  return get(v, function(x){ return x.class(); }) + \" f=\" + get(v, function(x){ return x.frame(); }) +\n    \" a=\" + get(v, function(x){ return x.alpha(); }) + \" hid=\" + get(v, function(x){ return x.isHidden(); }) +\n    \" bg=\" + get(v, function(x){ return x.backgroundColor(); }) +\n    \" r=\" + get(v, function(x){ return x.layer().cornerRadius(); });\n}\nfunction dump(v, d, ind, left){\n  if (left.n <= 0 || total > 900 || d > 6) return;\n  left.n--; total++; log(\"SP \" + ind + line(v));\n  var s = []; try { s = v.subviews() || []; } catch(e) {}\n  for (var i = 0; i < s.length; i++) dump(s[i], d + 1, ind + \" \", left);\n}\nfunction scan(){\n  Object.keys(ROOTS).forEach(function(name){\n    var l = []; try { l = views(name) || []; } catch(e) {}\n    for (var i = 0; i < l.length && i < ROOTS[name]; i++) {\n      var key = name + i + get(l[i], function(x){ return x.frame(); });\n      if (done[key]) continue;\n      done[key] = 1;\n      log(\"SP ROOT \" + name + \" #\" + i);\n      var up = l[i];\n      for (var u = 1; u <= 3; u++) {\n        try { up = up.superview(); } catch(e) { up = null; }\n        if (!up) break;\n        log(\"SP up\" + u + \" \" + line(up));\n      }\n      dump(l[i], 0, \"\", { n: 40 });\n    }\n  });\n}\nevery(2, scan);\nlog(\"Surface Probe 1.0.0 loaded\");\n"
+}
