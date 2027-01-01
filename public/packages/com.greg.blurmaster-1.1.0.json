@@ -1,0 +1,38 @@
+{
+ "id": "com.greg.blurmaster",
+ "name": "CC, Dock and Library Blur",
+ "author": "Greg",
+ "version": "1.1.0",
+ "section": "System",
+ "description": "Hook-driven blur for Control Center, Dock and App Library.",
+ "prefs": [
+  {
+   "key": "cc",
+   "kind": "slider",
+   "title": "Control Center (0 off, 1 on)",
+   "min": 0,
+   "max": 1,
+   "step": 1,
+   "default": 1
+  },
+  {
+   "key": "dock",
+   "kind": "slider",
+   "title": "Dock and search (0 off, 1 on)",
+   "min": 0,
+   "max": 1,
+   "step": 1,
+   "default": 1
+  },
+  {
+   "key": "library",
+   "kind": "slider",
+   "title": "App Library (0 off, 1 on)",
+   "min": 0,
+   "max": 1,
+   "step": 1,
+   "default": 1
+  }
+ ],
+ "script": "// Blur Restore Master 1.1.0 - hook driven, no repeating timer.\n// SBDock/search classes are not device-verified.\nvar TAG = 777001, on = true, recs = [], busy = false, seen = {};\nfunction cn(v){ try { return String(v.class() || \"\"); } catch(e) { return \"\"; } }\nfunction kids(v){ try { return v.subviews() || []; } catch(e) { return []; } }\nfunction size(v){ try { var p = String(v.frame()).split(\",\");\n  if (p.length === 4) return [+p[2], +p[3]]; } catch(e) {} return [0,0]; }\nfunction bg(v){ try { return String(v.backgroundColor() || \"\"); } catch(e) { return \"\"; } }\nfunction num(k, d){ var n = Number(pref(k)); return (n >= 0 && n <= 100) ? n : d; }\nfunction flag(k){ return num(k, 1) >= 1; }\nfunction color(w, a){ return cls(\"UIColor\").colorWithWhite_alpha_(w, a); }\nfunction tagged(v){ var s = kids(v);\n  for (var i = 0; i < s.length; i++) { try { if (Number(s[i].tag()) === TAG) return s[i]; } catch(e) {} }\n  return null; }\nfunction recFor(b){ for (var i = recs.length - 1; i >= 0; i--) {\n  try { if (Number(recs[i].blur.hash()) === Number(b.hash())) return recs[i]; } catch(e) {} }\n  return null; }\nfunction hide(rec, v){\n  var a = Number(v.alpha());\n  if (a > 0) { rec.hidden.push({ v: v, a: a }); v.setAlpha_(0); }\n}\n// host gets a blur at index 0; its own white/black fill is cleared.\nfunction frost(host, style, radius, covers){\n  var s = size(host); if (s[0] < 20 || s[1] < 20) return;\n  var blur = tagged(host), rec;\n  if (!blur) {\n    blur = cls(\"UIVisualEffectView\").alloc().initWithEffect_(\n      cls(\"UIBlurEffect\").effectWithStyle_(style));\n    blur.setTag_(TAG); blur.setUserInteractionEnabled_(false);\n    var r = Number(host.layer().cornerRadius()) || radius;\n    blur.layer().setCornerRadius_(r); blur.setClipsToBounds_(true);\n    rec = { host: host, blur: blur, bg: host.backgroundColor(), hidden: [] };\n    host.insertSubview_atIndex_(blur, 0);\n    recs.push(rec);\n  } else rec = recFor(blur);\n  blur.setHidden_(false);\n  blur.setFrame_(host.bounds());\n  if (bg(host)) host.setBackgroundColor_(color(0, 0));\n  if (!rec) return;\n  kids(host).forEach(function(k){\n    if (Number(k.tag()) === TAG) return;\n    var z = size(k);\n    if (z[0] < s[0]*0.8 || z[1] < s[1]*0.8) return;\n    var n = cn(k).toLowerCase();\n    if ((covers && (n.indexOf(\"material\") >= 0 || n.indexOf(\"background\") >= 0)) ||\n        (n === \"uiview\" && kids(k).length === 0)) hide(rec, k);\n  });\n}\nfunction findSquare(v, d){\n  var s = kids(v);\n  for (var i = 0; i < s.length; i++) {\n    var z = size(s[i]);\n    if (cn(s[i]) === \"UIView\" && z[0] > 120 && z[0] < 220 && Math.abs(z[0]-z[1]) < 2) return s[i];\n    if (d < 3) { var f = findSquare(s[i], d+1); if (f) return f; }\n  }\n  return null;\n}\n// Round CC buttons: blur when off, native colour when active.\nfunction ccButton(btn){\n  var s = size(btn), state = null, colored = false;\n  kids(btn).forEach(function(k){\n    var z = size(k);\n    if (cn(k) !== \"UIView\" || Math.abs(z[0]-s[0]) > 2) return;\n    state = k;\n    var c = bg(k);\n    if (/system\\w*Color/.test(c) && c.indexOf(\"systemBackground\") < 0) colored = true;\n  });\n  if (!state) return;\n  var old = tagged(btn);\n  if (colored) {\n    if (old) { old.setHidden_(true); var r = recFor(old);\n      if (r) { r.hidden.forEach(function(h){ h.v.setAlpha_(h.a); }); r.hidden = []; } }\n    return;\n  }\n  frost(btn, 16, s[1]/2, false);\n}\nvar SURFACES = [\n  // pref key, class, handler (blur style 16 = ultra thin dark, 17 = thin dark)\n  [\"cc\", \"CCUIRoundButton\", ccButton],\n  [\"cc\", \"CCUIContentModuleContentContainerView\", function(v){\n    if (size(v)[0] <= 250) frost(v, 16, 28, false); }],\n  [\"cc\", \"_CCUIBaseSliderContentView\", function(v){ frost(v, 16, 28, false); }],\n  [\"dock\", \"SBDockView\", function(v){ frost(v, 17, 32, true); }],\n  [\"dock\", \"SBHSearchPillView\", function(v){ frost(v, 17, size(v)[1]/2, false); }],\n  [\"library\", \"_SBHLibraryPodIconView\", function(v){ var c = findSquare(v, 0); if (c) frost(c, 17, 28, false); }],\n  [\"library\", \"SBHSearchTextField\", function(v){ frost(v, 17, 24, false); }]\n];\nfunction run(s, v){\n  if (!on || busy || !flag(s[0])) return;\n  busy = true;\n  try {\n    if (!seen[s[1]]) { seen[s[1]] = 1; log(\"BlurMaster hit \" + s[1]); }\n    s[2](v);\n  } catch(e) { log(\"BlurMaster \" + s[1] + \": \" + e); }\n  busy = false;\n}\nfunction sweep(){\n  SURFACES.forEach(function(s){\n    var l = null; try { l = views(s[1]); } catch(e) {}\n    if (l) for (var i = 0; i < l.length; i++) run(s, l[i]);\n  });\n}\nfunction restore(){\n  recs.forEach(function(r){ try {\n    r.blur.removeFromSuperview(); r.host.setBackgroundColor_(r.bg);\n    r.hidden.forEach(function(h){ h.v.setAlpha_(h.a); });\n  } catch(e) {} });\n  recs = [];\n}\nSURFACES.forEach(function(s){\n  [\"didMoveToWindow\", \"layoutSubviews\"].forEach(function(sel){\n    try { hook(s[1], sel, function(self, orig){ orig(); run(s, self); }); }\n    catch(e) { log(\"BlurMaster no hook \" + s[1] + \" \" + sel); }\n  });\n});\n// Toggles change colour without a layout pass: one-shot refresh per event.\n[\"setSelected:\", \"setHighlighted:\", \"setEnabled:\"].forEach(function(sel){\n  try { hook(\"CCUIRoundButton\", sel, function(self, orig, x){\n    orig(x);\n    after(0.05, function(){ run(SURFACES[0], self); });\n    after(0.35, function(){ run(SURFACES[0], self); });\n  }); } catch(e) { log(\"BlurMaster no hook \" + sel); }\n});\nonSwitch(function(v){ on = v; if (v) sweep(); else restore(); });\ntry { onPrefs(function(){ restore(); sweep(); }); } catch(e) {}\nafter(0.1, sweep);\nlog(\"Blur Restore Master 1.1.0 loaded\");\n"
+}
