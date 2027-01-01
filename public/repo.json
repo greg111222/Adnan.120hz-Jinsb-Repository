@@ -1,183 +1,194 @@
 {
- "description": "jinsb tweaks fixing the broken white UI on iOS 27 after Solarium (Liquid Glass) is disabled. By Adnan.",
- "icon": "icon.png",
- "name": "Adnan.120hz Jinsb Repository",
- "packages": [
-  {
-   "author": "Adnan (adnan120hz)",
-   "description": "Dark translucent Control Center tiles after Solarium is disabled: fades the plain full-frame background views inside round buttons, module containers and sliders so the real blurred backdrop shows through. Glyphs untouched.",
-   "file": "packages/com.adnan120hz.ccblurrestore-1.6.5.json",
-   "icon": "icons/ios18-control-center.png",
-   "id": "com.adnan120hz.ccblurrestore",
-   "name": "iOS 18 Control Center",
-   "section": "1. Control Center",
-   "sha256": "6bedcd26188d2e4494d7ecd223818fab63614de2d4539a4573bc5639779ba06b",
-   "version": "1.6.5"
-  },
-  {
-   "author": "Adnan (adnan120hz)",
-   "description": "Frosted dark translucent dock and Home Screen search pill after Solarium is disabled, instead of white solid. Icons untouched.",
-   "file": "packages/com.adnan120hz.dockfrosted-1.0.8.json",
-   "icon": "icons/dock-frosted-blur.png",
-   "id": "com.adnan120hz.dockfrosted",
-   "name": "Dock Frosted Blur",
-   "section": "2. Dock",
-   "sha256": "fcee55e314efa8af5b53bd83047c4c62aa64b8e892913ea8f2d177de0acad0cb",
-   "version": "1.0.8"
-  },
-  {
-   "author": "Adnan (adnan120hz)",
-   "description": "Frosted dark translucent App Library search bar and category cards after Solarium is disabled, instead of white solid. Icons untouched.",
-   "file": "packages/com.adnan120hz.applibraryfrosted-1.0.5.json",
-   "icon": "icons/app-library-frosted-blur.png",
-   "id": "com.adnan120hz.applibraryfrosted",
-   "name": "App Library Frosted Blur",
-   "section": "3. App Library",
-   "sha256": "cea0a6e81cc1d7d39080988528cb728842914d4ad5be06b627edc022d0b50480",
-   "version": "1.0.5"
-  },
-  {
-   "author": "Adnan (adnan120hz)",
-   "description": "Frosted blur for lock-screen notifications after Solarium off. Beta tested by xFestival. (Make sure to remove this tweak before applying another tweak at the same time.)",
-   "file": "packages/com.adnan120hz.notificationfrosted-1.0.2.json",
-   "icon": "icons/notification-frosted-blur.png",
-   "id": "com.adnan120hz.notificationfrosted",
-   "name": "Notification Frosted Blur",
-   "section": "4. Notifications",
-   "sha256": "b386c25670c64a6ff8f328398e6c2fd4695f9a3e02de259a7416650d26f8ae76",
-   "version": "1.0.2"
-  },
-  {
-   "author": "Adnan (adnan120hz)",
-   "description": "Naruto photo inside the Dynamic Island, always on. (Make sure to remove this tweak before applying another tweak at the same time.) Photo credit: https://share.google/lBSzq1CBAxlK7s8Hn.",
-   "file": "packages/com.adnan120hz.dynamicislandnaruto-1.0.1.json",
-   "icon": "icons/dynamic-island-naruto.png",
-   "id": "com.adnan120hz.dynamicislandnaruto",
-   "name": "Dynamic Island Naruto",
-   "section": "5. Dynamic Island",
-   "sha256": "ad65a2ffdc040f23f1a4df7f38fc99428f26c527ac6f67a90b54c5e3f88d058c",
-   "version": "1.0.1"
-  },
-  {
-   "author": "Adnan (adnan120hz)",
-   "description": "Doraemon, Nobita and Shizuka photo inside the Dynamic Island, always on. (Make sure to remove this tweak before applying another tweak at the same time.)",
-   "file": "packages/com.adnan120hz.dynamicislanddoraemon-1.0.0.json",
-   "icon": "icons/dynamic-island-doraemon.png",
-   "id": "com.adnan120hz.dynamicislanddoraemon",
-   "name": "Dynamic Island Doraemon",
-   "section": "5. Dynamic Island",
-   "sha256": "af905c58ef966bd7cb8a7be5d1325ae463c8f4941f6699a88308dadba620fce2",
-   "version": "1.0.0"
-  },
-  {
-   "author": "Adnan (adnan120hz)",
-   "description": "Black Dynamic Island, always on. (Make sure to remove this tweak before applying another tweak at the same time.)",
-   "file": "packages/com.adnan120hz.alwaysshowdynamicisland-1.0.0.json",
-   "icon": "icons/always-show-dynamic-island.png",
-   "id": "com.adnan120hz.alwaysshowdynamicisland",
-   "name": "Always Show Dynamic Island",
-   "section": "5. Dynamic Island",
-   "sha256": "e2a6b68a385152731d57aa993e30e201f7b8d3d242bca8d31fa82648233844e7",
-   "version": "1.0.0"
-  },
-  {
-   "author": "Adnan (adnan120hz)",
-   "description": "One Piece photo inside the Dynamic Island, always on. (Make sure to remove this tweak before applying another tweak at the same time.)",
-   "file": "packages/com.adnan120hz.dynamicislandonepiece-1.0.0.json",
-   "icon": "icons/dynamic-island-one-piece.png",
-   "id": "com.adnan120hz.dynamicislandonepiece",
-   "name": "Dynamic Island One Piece",
-   "section": "5. Dynamic Island",
-   "sha256": "6a711cf4cd792d356f22556ec8854eb9a212c566332c9a679d262527ada0090d",
-   "version": "1.0.0"
-  },
-  {
-   "author": "Adnan (adnan120hz)",
-   "description": "Pokemon photo inside the Dynamic Island, always on. (Make sure to remove this tweak before applying another tweak at the same time.)",
-   "file": "packages/com.adnan120hz.dynamicislandpokemon-1.0.0.json",
-   "icon": "icons/dynamic-island-pokemon.png",
-   "id": "com.adnan120hz.dynamicislandpokemon",
-   "name": "Dynamic Island Pokemon",
-   "section": "5. Dynamic Island",
-   "sha256": "533c03d918b54d7aecc888ccc4383b5029941c707ec6879174ceee02b1bdcd70",
-   "version": "1.0.0"
-  },
-  {
-   "author": "Adnan (adnan120hz)",
-   "description": "Dragon Ball photo inside the Dynamic Island, always on. (Make sure to remove this tweak before applying another tweak at the same time.)",
-   "file": "packages/com.adnan120hz.dynamicislanddragonball-1.0.0.json",
-   "icon": "icons/dynamic-island-dragon-ball.png",
-   "id": "com.adnan120hz.dynamicislanddragonball",
-   "name": "Dynamic Island Dragon Ball",
-   "section": "5. Dynamic Island",
-   "sha256": "10a93c5f80ed39a36801f0bbfe60a371e30f48feb4d0187876b9e7fa31839693",
-   "version": "1.0.0"
-  },
-  {
-   "author": "Adnan (adnan120hz)",
-   "description": "Detective Conan photo inside the Dynamic Island, always on. (Make sure to remove this tweak before applying another tweak at the same time.)",
-   "file": "packages/com.adnan120hz.dynamicislanddetectiveconan-1.0.0.json",
-   "icon": "icons/dynamic-island-detective-conan.png",
-   "id": "com.adnan120hz.dynamicislanddetectiveconan",
-   "name": "Dynamic Island Detective Conan",
-   "section": "5. Dynamic Island",
-   "sha256": "2edca97c73cd10592aa39918d97f0cfc74ea62d4b9730ee4b9fad1c37a9729aa",
-   "version": "1.0.0"
-  },
-  {
-   "author": "Adnan (adnan120hz)",
-   "description": "Shinchan photo inside the Dynamic Island, always on. (Make sure to remove this tweak before applying another tweak at the same time.)",
-   "file": "packages/com.adnan120hz.dynamicislandshinchan-1.0.0.json",
-   "icon": "icons/dynamic-island-shinchan.png",
-   "id": "com.adnan120hz.dynamicislandshinchan",
-   "name": "Dynamic Island Shinchan",
-   "section": "5. Dynamic Island",
-   "sha256": "6927d9590a1e4b55ea0bfe8fb6d5b6f30d7764b06f7552ee089ba8e656063ffe",
-   "version": "1.0.0"
-  },
-  {
-   "author": "Adnan (adnan120hz)",
-   "description": "Upin Ipin photo inside the Dynamic Island, always on. (Make sure to remove this tweak before applying another tweak at the same time.) Photo credit: https://share.google/Z68IYaPVyNIRoVR9j.",
-   "file": "packages/com.adnan120hz.dynamicislandupinipin-1.0.0.json",
-   "icon": "icons/dynamic-island-upin-ipin.png",
-   "id": "com.adnan120hz.dynamicislandupinipin",
-   "name": "Dynamic Island Upin Ipin",
-   "section": "5. Dynamic Island",
-   "sha256": "2469172ac38ff2a7fb18ccef7c3902e7c0b6c33309c7d7040314f6ed69436ad9",
-   "version": "1.0.0"
-  },
-  {
-   "author": "Adnan (adnan120hz)",
-   "description": "Demon Slayer photo inside the Dynamic Island, always on. (Make sure to remove this tweak before applying another tweak at the same time.)",
-   "file": "packages/com.adnan120hz.dynamicislanddemonslayer-1.0.0.json",
-   "icon": "icons/dynamic-island-demon-slayer.png",
-   "id": "com.adnan120hz.dynamicislanddemonslayer",
-   "name": "Dynamic Island Demon Slayer",
-   "section": "5. Dynamic Island",
-   "sha256": "257089302da999ae50998286078794953475f4c0d86e19d64ac9a0e80cd82d97",
-   "version": "1.0.0"
-  },
-  {
-   "author": "Adnan (adnan120hz)",
-   "description": "Jujutsu Kaisen photo inside the Dynamic Island, always on. (Make sure to remove this tweak before applying another tweak at the same time.)",
-   "file": "packages/com.adnan120hz.dynamicislandjujutsukaisen-1.0.0.json",
-   "icon": "icons/dynamic-island-jujutsu-kaisen.png",
-   "id": "com.adnan120hz.dynamicislandjujutsukaisen",
-   "name": "Dynamic Island Jujutsu Kaisen",
-   "section": "5. Dynamic Island",
-   "sha256": "d6bb5303553cdeee567d7de5e8eb5ebb180a8fd2f433e316337da04321510c92",
-   "version": "1.0.0"
-  },
-  {
-   "author": "Adnan (adnan120hz)",
-   "description": "Credits, photo sources, and beta testers. Open Settings to read them.",
-   "file": "packages/com.adnan120hz.dynamicislandcredits-1.0.2.json",
-   "icon": "icons/dynamic-island-credits.png",
-   "id": "com.adnan120hz.dynamicislandcredits",
-   "name": "Credits",
-   "section": "6. Credits",
-   "sha256": "fb02422525d2afd6f69e1183c315da1975cbe64364a2aebcb5f0e8bcd3285879",
-   "version": "1.0.2"
-  }
- ]
+  "description": "jinsb tweaks fixing the broken white UI on iOS 27 after Solarium (Liquid Glass) is disabled. By Adnan.",
+  "icon": "icon.png",
+  "name": "Adnan.120hz Jinsb Repository",
+  "packages": [
+    {
+      "author": "Adnan (adnan120hz)",
+      "description": "Dark translucent Control Center tiles after Solarium is disabled: fades the plain full-frame background views inside round buttons, module containers and sliders so the real blurred backdrop shows through. Glyphs untouched.",
+      "file": "packages/com.adnan120hz.ccblurrestore-1.6.5.json",
+      "icon": "icons/ios18-control-center.png",
+      "id": "com.adnan120hz.ccblurrestore",
+      "name": "iOS 18 Control Center",
+      "section": "1. Control Center",
+      "sha256": "6bedcd26188d2e4494d7ecd223818fab63614de2d4539a4573bc5639779ba06b",
+      "version": "1.6.5"
+    },
+    {
+      "author": "Adnan (adnan120hz)",
+      "description": "Frosted dark translucent dock and Home Screen search pill after Solarium is disabled, instead of white solid. Icons untouched.",
+      "file": "packages/com.adnan120hz.dockfrosted-1.0.8.json",
+      "icon": "icons/dock-frosted-blur.png",
+      "id": "com.adnan120hz.dockfrosted",
+      "name": "Dock Frosted Blur",
+      "section": "2. Dock",
+      "sha256": "fcee55e314efa8af5b53bd83047c4c62aa64b8e892913ea8f2d177de0acad0cb",
+      "version": "1.0.8"
+    },
+    {
+      "author": "Adnan (adnan120hz)",
+      "description": "Frosted dark translucent App Library search bar and category cards after Solarium is disabled, instead of white solid. Icons untouched.",
+      "file": "packages/com.adnan120hz.applibraryfrosted-1.0.5.json",
+      "icon": "icons/app-library-frosted-blur.png",
+      "id": "com.adnan120hz.applibraryfrosted",
+      "name": "App Library Frosted Blur",
+      "section": "3. App Library",
+      "sha256": "cea0a6e81cc1d7d39080988528cb728842914d4ad5be06b627edc022d0b50480",
+      "version": "1.0.5"
+    },
+    {
+      "author": "Adnan (adnan120hz)",
+      "description": "Frosted blur for lock-screen notifications after Solarium off. Beta tested by xFestival. (Make sure to remove this tweak before applying another tweak at the same time.)",
+      "file": "packages/com.adnan120hz.notificationfrosted-1.0.2.json",
+      "icon": "icons/notification-frosted-blur.png",
+      "id": "com.adnan120hz.notificationfrosted",
+      "name": "Notification Frosted Blur",
+      "section": "4. Notifications",
+      "sha256": "b386c25670c64a6ff8f328398e6c2fd4695f9a3e02de259a7416650d26f8ae76",
+      "version": "1.0.2"
+    },
+    {
+      "author": "Adnan (adnan120hz)",
+      "description": "Naruto photo inside the Dynamic Island, always on. (Make sure to remove this tweak before applying another tweak at the same time.) Photo credit: https://share.google/lBSzq1CBAxlK7s8Hn.",
+      "file": "packages/com.adnan120hz.dynamicislandnaruto-1.0.1.json",
+      "icon": "icons/dynamic-island-naruto.png",
+      "id": "com.adnan120hz.dynamicislandnaruto",
+      "name": "Dynamic Island Naruto",
+      "section": "5. Dynamic Island",
+      "sha256": "ad65a2ffdc040f23f1a4df7f38fc99428f26c527ac6f67a90b54c5e3f88d058c",
+      "version": "1.0.1"
+    },
+    {
+      "author": "Adnan (adnan120hz)",
+      "description": "Doraemon, Nobita and Shizuka photo inside the Dynamic Island, always on. (Make sure to remove this tweak before applying another tweak at the same time.)",
+      "file": "packages/com.adnan120hz.dynamicislanddoraemon-1.0.0.json",
+      "icon": "icons/dynamic-island-doraemon.png",
+      "id": "com.adnan120hz.dynamicislanddoraemon",
+      "name": "Dynamic Island Doraemon",
+      "section": "5. Dynamic Island",
+      "sha256": "af905c58ef966bd7cb8a7be5d1325ae463c8f4941f6699a88308dadba620fce2",
+      "version": "1.0.0"
+    },
+    {
+      "author": "Adnan (adnan120hz)",
+      "description": "Black Dynamic Island, always on. (Make sure to remove this tweak before applying another tweak at the same time.)",
+      "file": "packages/com.adnan120hz.alwaysshowdynamicisland-1.0.0.json",
+      "icon": "icons/always-show-dynamic-island.png",
+      "id": "com.adnan120hz.alwaysshowdynamicisland",
+      "name": "Always Show Dynamic Island",
+      "section": "5. Dynamic Island",
+      "sha256": "e2a6b68a385152731d57aa993e30e201f7b8d3d242bca8d31fa82648233844e7",
+      "version": "1.0.0"
+    },
+    {
+      "author": "Adnan (adnan120hz)",
+      "description": "One Piece photo inside the Dynamic Island, always on. (Make sure to remove this tweak before applying another tweak at the same time.)",
+      "file": "packages/com.adnan120hz.dynamicislandonepiece-1.0.0.json",
+      "icon": "icons/dynamic-island-one-piece.png",
+      "id": "com.adnan120hz.dynamicislandonepiece",
+      "name": "Dynamic Island One Piece",
+      "section": "5. Dynamic Island",
+      "sha256": "6a711cf4cd792d356f22556ec8854eb9a212c566332c9a679d262527ada0090d",
+      "version": "1.0.0"
+    },
+    {
+      "author": "Adnan (adnan120hz)",
+      "description": "Pokemon photo inside the Dynamic Island, always on. (Make sure to remove this tweak before applying another tweak at the same time.)",
+      "file": "packages/com.adnan120hz.dynamicislandpokemon-1.0.0.json",
+      "icon": "icons/dynamic-island-pokemon.png",
+      "id": "com.adnan120hz.dynamicislandpokemon",
+      "name": "Dynamic Island Pokemon",
+      "section": "5. Dynamic Island",
+      "sha256": "533c03d918b54d7aecc888ccc4383b5029941c707ec6879174ceee02b1bdcd70",
+      "version": "1.0.0"
+    },
+    {
+      "author": "Adnan (adnan120hz)",
+      "description": "Dragon Ball photo inside the Dynamic Island, always on. (Make sure to remove this tweak before applying another tweak at the same time.)",
+      "file": "packages/com.adnan120hz.dynamicislanddragonball-1.0.0.json",
+      "icon": "icons/dynamic-island-dragon-ball.png",
+      "id": "com.adnan120hz.dynamicislanddragonball",
+      "name": "Dynamic Island Dragon Ball",
+      "section": "5. Dynamic Island",
+      "sha256": "10a93c5f80ed39a36801f0bbfe60a371e30f48feb4d0187876b9e7fa31839693",
+      "version": "1.0.0"
+    },
+    {
+      "author": "Adnan (adnan120hz)",
+      "description": "Detective Conan photo inside the Dynamic Island, always on. (Make sure to remove this tweak before applying another tweak at the same time.)",
+      "file": "packages/com.adnan120hz.dynamicislanddetectiveconan-1.0.0.json",
+      "icon": "icons/dynamic-island-detective-conan.png",
+      "id": "com.adnan120hz.dynamicislanddetectiveconan",
+      "name": "Dynamic Island Detective Conan",
+      "section": "5. Dynamic Island",
+      "sha256": "2edca97c73cd10592aa39918d97f0cfc74ea62d4b9730ee4b9fad1c37a9729aa",
+      "version": "1.0.0"
+    },
+    {
+      "author": "Adnan (adnan120hz)",
+      "description": "Shinchan photo inside the Dynamic Island, always on. (Make sure to remove this tweak before applying another tweak at the same time.)",
+      "file": "packages/com.adnan120hz.dynamicislandshinchan-1.0.0.json",
+      "icon": "icons/dynamic-island-shinchan.png",
+      "id": "com.adnan120hz.dynamicislandshinchan",
+      "name": "Dynamic Island Shinchan",
+      "section": "5. Dynamic Island",
+      "sha256": "6927d9590a1e4b55ea0bfe8fb6d5b6f30d7764b06f7552ee089ba8e656063ffe",
+      "version": "1.0.0"
+    },
+    {
+      "author": "Adnan (adnan120hz)",
+      "description": "Upin Ipin photo inside the Dynamic Island, always on. (Make sure to remove this tweak before applying another tweak at the same time.) Photo credit: https://share.google/Z68IYaPVyNIRoVR9j.",
+      "file": "packages/com.adnan120hz.dynamicislandupinipin-1.0.0.json",
+      "icon": "icons/dynamic-island-upin-ipin.png",
+      "id": "com.adnan120hz.dynamicislandupinipin",
+      "name": "Dynamic Island Upin Ipin",
+      "section": "5. Dynamic Island",
+      "sha256": "2469172ac38ff2a7fb18ccef7c3902e7c0b6c33309c7d7040314f6ed69436ad9",
+      "version": "1.0.0"
+    },
+    {
+      "author": "Adnan (adnan120hz)",
+      "description": "Demon Slayer photo inside the Dynamic Island, always on. (Make sure to remove this tweak before applying another tweak at the same time.)",
+      "file": "packages/com.adnan120hz.dynamicislanddemonslayer-1.0.0.json",
+      "icon": "icons/dynamic-island-demon-slayer.png",
+      "id": "com.adnan120hz.dynamicislanddemonslayer",
+      "name": "Dynamic Island Demon Slayer",
+      "section": "5. Dynamic Island",
+      "sha256": "257089302da999ae50998286078794953475f4c0d86e19d64ac9a0e80cd82d97",
+      "version": "1.0.0"
+    },
+    {
+      "author": "Adnan (adnan120hz)",
+      "description": "Jujutsu Kaisen photo inside the Dynamic Island, always on. (Make sure to remove this tweak before applying another tweak at the same time.)",
+      "file": "packages/com.adnan120hz.dynamicislandjujutsukaisen-1.0.0.json",
+      "icon": "icons/dynamic-island-jujutsu-kaisen.png",
+      "id": "com.adnan120hz.dynamicislandjujutsukaisen",
+      "name": "Dynamic Island Jujutsu Kaisen",
+      "section": "5. Dynamic Island",
+      "sha256": "d6bb5303553cdeee567d7de5e8eb5ebb180a8fd2f433e316337da04321510c92",
+      "version": "1.0.0"
+    },
+    {
+      "author": "Adnan (adnan120hz)",
+      "description": "Credits, photo sources, and beta testers. Open Settings to read them.",
+      "file": "packages/com.adnan120hz.dynamicislandcredits-1.0.2.json",
+      "icon": "icons/dynamic-island-credits.png",
+      "id": "com.adnan120hz.dynamicislandcredits",
+      "name": "Credits",
+      "section": "6. Credits",
+      "sha256": "fb02422525d2afd6f69e1183c315da1975cbe64364a2aebcb5f0e8bcd3285879",
+      "version": "1.0.2"
+    },
+    {
+      "author": "Greg",
+      "description": "Hook-driven blur for Control Center, Dock and App Library.",
+      "file": "packages/com.greg.blurmaster-1.1.0.json",
+      "icon": "icons/ios18-control-center.png",
+      "id": "com.greg.blurmaster",
+      "name": "CC, Dock and Library Blur",
+      "section": "System",
+      "sha256": "d12c83876c947df8c82a45b7adff64293c7607cdb366e4a4367f587734a2c56b",
+      "version": "1.1.0"
+    }
+  ]
 }
